@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StemCraft is an innovation platform exploring engineering, science, robotics, renewable energy and technology.">
+<meta name="theme-color" content="#071321">
+<title>StemCraft | Engineering Tomorrow</title>
+
+<style>
+:root{
+--bg:#071321;
+--panel:#102235;
+--panel2:#132a40;
+--teal:#18d5b0;
+--blue:#38bdf8;
+--white:#f4f8fc;
+--muted:#a8bacb;
+--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif;line-height:1.7
+}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:85px 0}
+.tag{
+color:var(--teal);font-size:12px;font-weight:bold;
+letter-spacing:2px;text-transform:uppercase
+}
+.section-head{margin-bottom:35px}
+.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.2}
+.section-head p{color:var(--muted);max-width:700px;margin-top:12px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+padding:13px 21px;border-radius:9px;font-weight:bold;
+transition:.25s;border:1px solid transparent
+}
+.btn-primary{background:var(--teal);color:#06141c}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-outline{border-color:var(--border);background:rgba(255,255,255,.04)}
+.btn-outline:hover{border-color:var(--teal)}
+/* NAV */
+nav{
+position:sticky;top:0;z-index:100;
+background:rgba(7,19,33,.95);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)
+}
+.nav-inner{
+min-height:76px;display:flex;align-items:center;
+justify-content:space-between;gap:20px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:43px;height:43px;border-radius:12px;
+background:linear-gradient(135deg,var(--teal),var(--blue));
+display:grid;place-items:center;color:#061321;
+font-weight:900;font-size:20px
+}
+.brand-name{font-weight:900;font-size:20px;letter-spacing:1px}
+.brand-name span{color:var(--teal)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--teal)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+/* HERO */
+.hero{
+min-height:650px;display:flex;align-items:center;overflow:hidden;
+background:
+linear-gradient(90deg,#071321 5%,rgba(7,19,33,.93) 45%,rgba(7,19,33,.45)),
+url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=85')
+center/cover no-repeat
+}
+.hero-content{max-width:780px;padding:90px 0}
+.hero h1{
+font-size:clamp(45px,7vw,80px);
+line-height:1.08;letter-spacing:-2px;margin:15px 0
+}
+.hero h1 span{color:var(--teal)}
+.hero p{max-width:650px;color:var(--muted);font-size:18px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:35px;flex-wrap:wrap;margin-top:55px}
+.stat strong{display:block;font-size:24px;color:var(--teal)}
+.stat span{font-size:13px;color:var(--muted)}
+/* ABOUT */
+.about-grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:40px;align-items:center
+}
+.about-image{height:420px;border-radius:20px;overflow:hidden}
+.about-image img{height:100%;object-fit:cover}
+.about-text p{color:var(--muted);margin:15px 0}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.mini-card{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:12px}
+.mini-card h3{color:var(--teal);font-size:16px}
+.mini-card p{font-size:13px;margin-top:8px}
+/* PROJECTS */
+.projects{background:#0a1929}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter{
+background:var(--panel);border:1px solid var(--border);
+padding:9px 17px;border-radius:30px;color:var(--muted)
+}
+.filter.active,.filter:hover{background:var(--teal);color:#071321}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{
+background:var(--panel);border:1px solid var(--border);
+border-radius:17px;overflow:hidden;transition:.25s
+}
+.project:hover{transform:translateY(-5px);border-color:var(--teal)}
+.project-img{height:220px;overflow:hidden}
+.project-img img{height:100%;object-fit:cover;transition:.4s}
+.project:hover img{transform:scale(1.04)}
+.project-body{padding:23px}
+.project-body h3{font-size:21px;margin-bottom:10px}
+.project-body p{color:var(--muted);font-size:14px}
+.project-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.status{
+background:rgba(24,213,176,.1);color:var(--teal);
+font-size:11px;padding:5px 10px;border-radius:20px
+}
+.details-btn{background:none;border:0;color:var(--teal);font-weight:bold}
+/* TECHNOLOGY */
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tech-card{
+padding:27px;border:1px solid var(--border);
+border-radius:15px;background:var(--panel);transition:.25s
+}
+.tech-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.tech-icon{font-size:35px;margin-bottom:15px}
+.tech-card h3{margin-bottom:8px}
+.tech-card p{color:var(--muted);font-size:14px}
+/* IDEAS */
+.ideas{background:#0a1929}
+.idea-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.idea{
+border:1px solid var(--border);border-radius:15px;
+background:linear-gradient(140deg,var(--panel2),var(--panel));padding:28px
+}
+.idea h3{margin:10px 0}
+.idea p{color:var(--muted);font-size:14px}
+.idea-label{font-size:11px;color:var(--blue);letter-spacing:1px}
+/* JOURNAL */
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.journal-card{
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:25px
+}
+.journal-card h3{margin:12px 0}
+.journal-card p{color:var(--muted);font-size:14px}
+.journal-card .tag{font-size:11px}
+/* ROADMAP */
+.roadmap{max-width:820px;margin:auto}
+.road-item{
+border-left:2px solid var(--teal);
+padding:0 0 35px 25px;position:relative
+}
+.road-item:before{
+content:"";width:12px;height:12px;background:var(--teal);
+border-radius:50%;position:absolute;left:-7px;top:6px
+}
+.road-item h3{margin-bottom:8px}
+.road-item p{color:var(--muted);font-size:14px}
+.road-item:last-child{padding-bottom:0}
+/* MISSION */
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mission-card{
+background:var(--panel);padding:35px;
+border-radius:17px;border:1px solid var(--border)
+}
+.mission-card h3{color:var(--teal);font-size:24px;margin:15px 0}
+.mission-card p{color:var(--muted)}
+/* BANNER */
+.banner{
+background:linear-gradient(110deg,#0c8f85,#0e5e81);
+border-radius:22px;padding:55px;text-align:center;margin:30px auto
+}
+.banner h2{font-size:clamp(28px,4vw,42px);line-height:1.2}
+.banner p{max-width:650px;margin:15px auto 25px;color:#e1f7f6}
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:45px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+footer p{color:var(--muted);font-size:14px;margin-top:10px}
+footer h3{margin-bottom:12px}
+.footer-links{display:grid;gap:9px}
+.footer-links a{color:var(--muted);font-size:14px}
+.footer-links a:hover{color:var(--teal)}
+.copyright{
+border-top:1px solid var(--border);margin-top:35px;
+padding-top:20px;text-align:center;color:var(--muted);font-size:12px
+}
+/* MODAL */
+.modal{
+position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);
+display:none;align-items:center;justify-content:center;padding:20px
+}
+.modal.show{display:flex}
+.modal-box{
+background:var(--panel2);border:1px solid var(--border);
+max-width:600px;width:100%;padding:30px;border-radius:18px;
+max-height:85vh;overflow:auto
+}
+.modal-box h2{margin-bottom:15px}
+.modal-box p{color:var(--muted);margin-bottom:15px}
+.close-modal{float:right;background:none;border:0;color:white;font-size:25px}
+@media(max-width:900px){
+.nav-links{
+display:none;position:absolute;top:76px;left:0;right:0;
+background:var(--bg);padding:25px;flex-direction:column;
+border-bottom:1px solid var(--border)
+}
+.nav-links.open{display:flex}
+.menu-btn{display:block}
+.project-grid,.tech-grid,.journal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+section{padding:60px 0}
+.hero{min-height:570px}
+.hero-content{padding:60px 0}
+.hero h1{letter-spacing:-1px}
+.about-grid,.project-grid,.tech-grid,.idea-grid,.journal-grid,
+.mission-grid,.footer-grid{grid-template-columns:1fr}
+.about-image{height:300px}
+.about-cards{grid-template-columns:1fr 1fr}
+.banner{padding:35px 20px}
+.hero-stats{gap:22px}
+.project-img{height:200px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<div class="container nav-inner">
+<a href="#home" class="brand">
+<div class="logo">SC</div>
+<div class="brand-name">STEM<span>CRAFT</span></div>
+</a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#technology">Technology</a>
+<a href="#ideas">Ideas Lab</a>
+<a href="#journal">Journal</a>
+<a href="#roadmap">Roadmap</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<span class="tag">Science • Technology • Engineering</span>
+<h1>Engineering<br><span>Tomorrow.</span></h1>
+<p>
+Welcome to StemCraft — a vision for creating,
+exploring and developing ideas that connect
+science, technology and engineering to the real world.
+</p>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="#projects">Explore Projects ↗</a>
+<a class="btn btn-outline" href="#about">Discover StemCraft</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><strong>6+</strong><span>Project concepts</span></div>
+<div class="stat"><strong>6</strong><span>Technology fields</span></div>
+<div class="stat"><strong>1</strong><span>Vision for innovation</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=85" alt="Team collaboration" loading="lazy">
+</div>
+<div class="about-text">
+<span class="tag">Who We Are</span>
+<h2 style="font-size:36px;margin:15px 0">Ideas today.<br>Innovations tomorrow.</h2>
+<p>
+StemCraft is an emerging STEM innovation initiative
+focused on learning, designing, experimenting
+and exploring the possibilities of engineering.
+</p>
+<p>
+Our interests span electronics, programming,
+robotics, renewable energy, science and
+practical engineering. We believe learning
+should lead to creativity and solutions.
+</p>
+<p>
+StemCraft is a growing vision. Some projects
+presented here are concepts we hope to
+explore and develop over time.
+</p>
+<div class="about-cards">
+<div class="mini-card">
+<h3>Our Approach</h3>
+<p>Learn, design, test and improve.</p>
+</div>
+<div class="mini-card">
+<h3>Our Focus</h3>
+<p>Science, engineering and innovation.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+<div class="container">
+<div class="section-head">
+<span class="tag">Project Portfolio</span>
+<h2>Exploring Engineering</h2>
+<p>
+Discover our prototype ambitions, research interests
+and future engineering concepts.
+</p>
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All Projects</button>
+<button class="filter" data-filter="energy">Energy</button>
+<button class="filter" data-filter="robotics">Robotics</button>
+<button class="filter" data-filter="electronics">Electronics</button>
+<button class="filter" data-filter="concept">Concepts</button>
+</div>
+
+<div class="project-grid">
+
+<article class="project" data-category="energy electronics">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=900&q=85" alt="Solar equipment" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Smart Irrigation System</h3>
+<p>
+A solar-powered irrigation concept designed
+to help water plants using a pump, tubing
+and possible soil-moisture monitoring.
+</p>
+<div class="project-footer">
+<span class="status">Prototype ambition</span>
+<button class="details-btn" data-project="irrigation">Explore ↗</button>
+</div>
+</div>
+</article>
+
+<article class="project" data-category="robotics concept">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85" alt="Robot" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Robotics Lab</h3>
+<p>
+Exploring robot designs that can perform
+simple tasks through sensors, programming
+and mechanical systems.
+</p>
+<div class="project-footer">
+<span class="status">Future concept</span>
+<button class="details-btn" data-project="robotics">Explore ↗</button>
+</div>
+</div>
+</article>
+
+<article class="project" data-category="energy concept">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Solar panels" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Solar Energy Research</h3>
+<p>
+Exploring ways solar energy can be used
+in small devices, learning projects
+and energy-efficient systems.
+</p>
+<div class="project-footer">
+<span class="status">Research concept</span>
+<button class="details-btn" data-project="solar">Explore ↗</button>
+</div>
+</div>
+</article>
+
+<article class="project" data-category="electronics concept">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Electronic circuit" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Smart Electronics</h3>
+<p>
+Learning about circuits, sensors,
+electronic components and systems
+that respond to their surroundings.
+</p>
+<div class="project-footer">
+<span class="status">Future concept</span>
+<button class="details-btn" data-project="electronics">Explore ↗</button>
+</div>
+</div>
+</article>
+
+<article class="project" data-category="robotics concept">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85" alt="Engineering workshop" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Engineering Workshop</h3>
+<p>
+An envisioned workspace for designing,
+documenting, testing and improving
+engineering projects.
+</p>
+<div class="project-footer">
+<span class="status">Workshop concept</span>
+<button class="details-btn" data-project="workshop">Explore ↗</button>
+</div>
+</div>
+</article>
+
+<article class="project" data-category="concept electronics">
+<div class="project-img">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85" alt="Technology network" loading="lazy">
+</div>
+<div class="project-body">
+<h3>Future Technology</h3>
+<p>
+Researching computing, automation,
+data and emerging technologies
+that support human creativity.
+</p>
+<div class="project-footer">
+<span class="status">Research concept</span>
+<button class="details-btn" data-project="future">Explore ↗</button>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="technology">
+<div class="container">
+<div class="section-head">
+<span class="tag">Our Fields</span>
+<h2>Technology & Innovation</h2>
+<p>The fields we aim to study, explore and develop knowledge in.</p>
+</div>
+<div class="tech-grid">
+<div class="tech-card">
+<div class="tech-icon">⚡</div>
+<h3>Renewable Energy</h3>
+<p>Solar power, energy efficiency, sustainable systems and energy science.</p>
+</div>
+<div class="tech-card">
+<div class="tech-icon">🤖</div>
+<h3>Robotics</h3>
+<p>Mechanical design, automation, sensors and intelligent machines.</p>
+</div>
+<div class="tech-card">
+<div class="tech-icon">💻</div>
+<h3>Programming</h3>
+<p>Web development, computer programming, applications and software.</p>
+</div>
+<div class="tech-card">
+<div class="tech-icon">🔌</div>
+<h3>Electronics</h3>
+<p>Circuits, components, electrical systems and electronic design.</p>
+</div>
+<div class="tech-card">
+<div class="tech-icon">🧪</div>
+<h3>Scientific Research</h3>
+<p>Experiments, observations, evidence and scientific problem-solving.</p>
+</div>
+<div class="tech-card">
+<div class="tech-icon">⚙️</div>
+<h3>Engineering Design</h3>
+<p>Planning, design, testing, problem-solving and improvement.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- IDEAS LAB -->
+<section id="ideas" class="ideas">
+<div class="container">
+<div class="section-head">
+<span class="tag">The Ideas Lab</span>
+<h2>Beyond Our First Project</h2>
+<p>Ideas worth exploring. These are proposed concepts, not completed inventions.</p>
+</div>
+<div class="idea-grid">
+<div class="idea">
+<span class="idea-label">IDEA 01 • AGRICULTURE</span>
+<h3>Smart Farm Monitor</h3>
+<p>A concept for monitoring selected farm conditions and displaying observations through a digital dashboard.</p>
+</div>
+<div class="idea">
+<span class="idea-label">IDEA 02 • ENVIRONMENT</span>
+<h3>EcoWatch</h3>
+<p>A proposed environmental learning system for observing temperature, humidity and other selected conditions.</p>
+</div>
+<div class="idea">
+<span class="idea-label">IDEA 03 • EDUCATION</span>
+<h3>STEM Learning Station</h3>
+<p>An educational platform idea combining science lessons, coding exercises and engineering challenges.</p>
+</div>
+<div class="idea">
+<span class="idea-label">IDEA 04 • AUTOMATION</span>
+<h3>Smart Room Assistant</h3>
+<p>A concept for a system that could manage selected room functions and provide information through a simple interface.</p>
+</div>
+<div class="idea">
+<span class="idea-label">IDEA 05 • ENERGY</span>
+<h3>Solar Power Monitor</h3>
+<p>A learning project for visualizing measurements from a small solar system using suitable monitoring electronics.</p>
+</div>
+<div class="idea">
+<span class="idea-label">IDEA 06 • SOFTWARE</span>
+<h3>StemCraft Digital Hub</h3>
+<p>A future platform for documenting projects, sharing learning resources and showcasing engineering progress.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- INNOVATION JOURNAL -->
+<section id="journal">
+<div class="container">
+<div class="section-head">
+<span class="tag">Innovation Journal</span>
+<h2>Knowledge. Curiosity. Progress.</h2>
+<p>
+Ideas and principles that guide the way
+we approach science and engineering.
+</p>
+</div>
+<div class="journal-grid">
+<div class="journal-card">
+<span class="tag">01 • CURIOSITY</span>
+<h3>Ask Better Questions</h3>
+<p>
+Innovation begins with questions.
+Understanding a problem is an important
+part of discovering a solution.
+</p>
+</div>
+<div class="journal-card">
+<span class="tag">02 • LEARNING</span>
+<h3>Build Knowledge</h3>
+<p>
+Mathematics, science, computing and
+engineering provide tools for turning
+ideas into thoughtful designs.
+</p>
+</div>
+<div class="journal-card">
+<span class="tag">03 • IMPROVEMENT</span>
+<h3>Learn From Testing</h3>
+<p>
+Testing, recording observations and
+improving a design help us understand
+what works and what needs change.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+<div class="container">
+<div class="section-head">
+<span class="tag">Our Journey</span>
+<h2>The StemCraft Roadmap</h2>
+<p>A vision for growing through learning, experimentation and responsible innovation.</p>
+</div>
+<div class="roadmap">
+<div class="road-item">
+<h3>Phase 1 — Build the Foundation</h3>
+<p>Learn core science, mathematics, programming, electronics and basic engineering design. Develop the StemCraft identity and website.</p>
+</div>
+<div class="road-item">
+<h3>Phase 2 — First Prototype</h3>
+<p>Explore the solar irrigation idea through a small, carefully planned prototype and document what we learn.</p>
+</div>
+<div class="road-item">
+<h3>Phase 3 — Expand Experiments</h3>
+<p>Explore more projects involving sensors, coding, solar energy, robotics and scientific investigations.</p>
+</div>
+<div class="road-item">
+<h3>Phase 4 — Create a Project Portfolio</h3>
+<p>Document project designs, lessons learned, prototype results and improvements.</p>
+</div>
+<div class="road-item">
+<h3>Phase 5 — Grow StemCraft</h3>
+<p>Continue learning, collaborate on suitable projects and explore opportunities for larger engineering innovations.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MISSION -->
+<section>
+<div class="container">
+<div class="mission-grid">
+<div class="mission-card">
+<span class="tag">Our Mission</span>
+<h3>Learn. Create. Innovate.</h3>
+<p>
+Our mission is to explore science, technology
+and engineering, develop creative ideas
+and turn learning into meaningful projects
+through curiosity, discipline and practical work.
+</p>
+</div>
+<div class="mission-card">
+<span class="tag">Our Vision</span>
+<h3>Engineering a Better Tomorrow.</h3>
+<p>
+Our vision is to grow into an innovation
+initiative that encourages creativity,
+technical learning, problem-solving
+and the development of useful technologies.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SHARE -->
+<section id="contact" style="padding-top:20px">
+<div class="container">
+<div class="banner">
+<span class="tag" style="color:white">StemCraft</span>
+<h2>Every great invention<br>begins with an idea.</h2>
+<p>
+The future is built by people who keep learning,
+keep exploring and keep asking questions.
+This is the beginning of our journey.
+</p>
+<button class="btn btn-primary" id="shareBtn">Share StemCraft ↗</button>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a href="#home" class="brand">
+<div class="logo">SC</div>
+<div class="brand-name">STEM<span>CRAFT</span></div>
+</a>
+<p>Engineering tomorrow through science, technology, creativity and innovation.</p>
+<p>Creator: Ransford</p>
+</div>
+<div>
+<h3>Explore</h3>
+<div class="footer-links">
+<a href="#about">About Us</a>
+<a href="#projects">Projects</a>
+<a href="#technology">Technology</a>
+<a href="#ideas">Ideas Lab</a>
+<a href="#journal">Innovation Journal</a>
+</div>
+</div>
+<div>
+<h3>Our Principles</h3>
+<div class="footer-links">
+<a href="#roadmap">Continuous Learning</a>
+<a href="#projects">Engineering Design</a>
+<a href="#ideas">Creative Thinking</a>
+<a href="#contact">Innovation</a>
+</div>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> StemCraft | Created by Ransford |
+Science • Technology • Engineering
+</div>
+</div>
+</footer>
+
+<!-- PROJECT DETAILS -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal-box">
+<button class="close-modal" id="closeModal" aria-label="Close">×</button>
+<h2 id="modalTitle">Project</h2>
+<p id="modalText"></p>
+<button class="btn btn-outline" id="modalCloseBtn">Close</button>
+</div>
+</div>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* PROJECT FILTERS */
+const filterButtons=document.querySelectorAll(".filter");
+const projects=document.querySelectorAll(".project");
+
+filterButtons.forEach(button=>{
+button.addEventListener("click",()=>{
+filterButtons.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+
+const filter=button.dataset.filter;
+
+projects.forEach(project=>{
+const categories=project.dataset.category.split(" ");
+project.style.display=
+filter==="all"||categories.includes(filter)
+?"block":"none";
+});
+});
+});
+
+/* PROJECT DETAILS */
+const details={
+irrigation:{
+title:"Smart Irrigation System",
+text:"StemCraft's first major prototype ambition is a small solar-powered irrigation system. The concept involves a water reservoir, a pump, tubing and possible soil-moisture sensing. The goal is to explore how technology can help manage plant watering. This is a proposed prototype we hope to develop and test."
+},
+robotics:{
+title:"Robotics Lab",
+text:"The Robotics Lab is a future learning concept for exploring mechanical design, sensors, control systems and programming. We aim to learn how robots work and eventually explore small educational robotics projects."
+},
+solar:{
+title:"Solar Energy Research",
+text:"This concept focuses on learning how solar energy works, how energy can be measured and how small solar systems may support useful learning projects."
+},
+electronics:{
+title:"Smart Electronics",
+text:"This field focuses on circuits, electronic components, sensors and the principles that allow electronic systems to detect, process and respond to information."
+},
+workshop:{
+title:"Engineering Workshop",
+text:"The future StemCraft workshop is a vision for a learning space where designs, experiments, prototypes and engineering ideas can be developed and documented safely."
+},
+future:{
+title:"Future Technology",
+text:"This area explores computing, automation, digital systems and emerging technology. We aim to understand technology and explore responsible applications through learning and experimentation."
+}
+};
+
+const modal=document.getElementById("modal");
+const modalTitle=document.getElementById("modalTitle");
+const modalText=document.getElementById("modalText");
+
+function closeModal(){modal.classList.remove("show");}
+
+document.querySelectorAll(".details-btn").forEach(button=>{
+button.addEventListener("click",()=>{
+const data=details[button.dataset.project];
+modalTitle.textContent=data.title;
+modalText.textContent=data.text;
+modal.classList.add("show");
+});
+});
+
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modalCloseBtn").addEventListener("click",closeModal);
+
+modal.addEventListener("click",event=>{
+if(event.target===modal)closeModal();
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeModal();
+});
+
+/* SHARE */
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+const shareData={
+title:"StemCraft | Engineering Tomorrow",
+text:"Discover StemCraft — a vision for science, technology, engineering and innovation.",
+url:window.location.href
+};
+
+try{
+if(navigator.share){
+await navigator.share(shareData);
+}else if(navigator.clipboard){
+await navigator.clipboard.writeText(window.location.href);
+alert("Website address copied. You can share it with your friends.");
+}else{
+prompt("Copy and share this website address:",window.location.href);
+}
+}catch(error){
+if(error.name!=="AbortError"){
+alert("You can share this website by copying its address from your browser.");
+}
+}
+});
+</script>
+</body>
+</html>
